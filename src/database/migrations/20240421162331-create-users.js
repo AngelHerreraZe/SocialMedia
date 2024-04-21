@@ -10,22 +10,33 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       username: {
+        allowNull: false,
+        unique: true,
         type: Sequelize.STRING
       },
       email: {
+        allowNull: false,
+        unique: true,
         type: Sequelize.STRING
       },
       name: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: false
       },
       lastname: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: false
       },
       password: {
+        allowNull: false,
         type: Sequelize.STRING
       },
       bio: {
         type: Sequelize.TEXT
+      },
+      profile_img_url: {
+        defaultValue: 'https://icons.veryicon.com/png/o/internet--web/prejudice/user-128.png',
+        type: Sequelize.STRING
       },
       createdAt: {
         allowNull: false,
