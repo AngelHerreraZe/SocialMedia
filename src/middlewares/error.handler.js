@@ -8,7 +8,7 @@ const {
     InvalidConnectionError
 } = require('sequelize');
 
-const logError = (error, req, rex, next) => {
+const logError = (error, req, res, next) => {
     console.log(error);
     next(error);
 }
