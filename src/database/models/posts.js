@@ -5,7 +5,7 @@ const {
 module.exports = (sequelize, DataTypes) => {
   class Posts extends Model {
     static associate(models) {
-
+      Posts.belongsTo(models.Users, {foreignKey: 'user_id'});
     }
   }
   Posts.init({
