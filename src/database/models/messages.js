@@ -5,8 +5,8 @@ const {
 module.exports = (sequelize, DataTypes) => {
   class Messages extends Model {
     static associate(models) {
-      Messages.belongsTo(Model.Users, {foreignKey: 'sender_id'})
-      Messages.belongsTo(Model.Users, {foreignKey: 'receiver_id'})
+      Messages.belongsTo(models.Users, {foreignKey: 'sender_id'})
+      Messages.belongsTo(models.Users, {foreignKey: 'receiver_id'})
     }
   }
   Messages.init({

@@ -3,8 +3,8 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Likes extends Model {
     static associate(models) {
-      Likes.belongsTo(Model.Users, {foreignKey: "user_id"})
-      Likes.belongsTo(Model.Posts, {foreignKey: "post_id"})
+      Likes.belongsTo(models.Users, {foreignKey: "user_id"})
+      Likes.belongsTo(models.Posts, {foreignKey: "post_id"})
     }
   }
   Likes.init(

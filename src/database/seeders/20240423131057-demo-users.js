@@ -16,6 +16,36 @@ module.exports = {
         bio: 'Esta es la biografía del usuario 1.',
         createdAt: new Date(),
         updatedAt: new Date()
+      },
+      {
+        username: "AngelHerrerZer1",
+        email: "angelherrera1997@gmail.com",
+        name: "Angel",
+        lastname: "Herrera Zermeño",
+        password: hashedPassword,
+        bio: 'Esta es la biografía del usuario 1.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        username: "AngelHerrerZer2",
+        email: "angelherrera1998@gmail.com",
+        name: "Angel",
+        lastname: "Herrera Zermeño",
+        password: hashedPassword,
+        bio: 'Esta es la biografía del usuario 1.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        username: "AngelHerrerZer3",
+        email: "angelherrera1999@gmail.com",
+        name: "Angel",
+        lastname: "Herrera Zermeño",
+        password: hashedPassword,
+        bio: 'Esta es la biografía del usuario 1.',
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ]
    )

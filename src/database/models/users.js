@@ -6,10 +6,10 @@ const {
 module.exports = (sequelize, DataTypes) => {
   class Users extends Model {
     static associate(models) {
-      Users.hasMany(Model.Posts, {foreignKey: 'user_id'})
-      Users.hasMany(Model.Likes, {foreignKey: 'user_id'})
-      Users.hasOne(Model.Followers, {foreignKey: 'user_id'})
-      Users.hasMany(Model.Comments, {foreignKey: 'user_id'})
+      Users.hasMany(models.Posts, {foreignKey: 'user_id'})
+      Users.hasMany(models.Likes, {foreignKey: 'user_id'})
+      Users.hasOne(models.Followers, {foreignKey: 'user_id'})
+      Users.hasMany(models.Comments, {foreignKey: 'user_id'})
     }
   }
   Users.init({

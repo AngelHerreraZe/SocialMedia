@@ -5,8 +5,8 @@ const {
 module.exports = (sequelize, DataTypes) => {
   class Followers extends Model {
     static associate(models) {
-      Followers.belongsTo(Model.Users, {foreignKey: 'user_id'})
-      Followers.belongsTo(Model.Users, {foreignKey: 'follower_id'})
+      Followers.belongsTo(models.Users, {foreignKey: 'user_id'})
+      Followers.belongsTo(models.Users, {foreignKey: 'follower_id'})
     }
   }
   Followers.init({
@@ -28,10 +28,6 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.BOOLEAN,
       defaultValue: false
     },
-    total_followers: {
-      type: DataTypes.INTEGER,
-      defaultValue: 0
-    }
   }, {
     sequelize,
     modelName: 'Followers',

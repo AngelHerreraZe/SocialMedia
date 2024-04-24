@@ -5,8 +5,8 @@ const {
 module.exports = (sequelize, DataTypes) => {
   class Comments extends Model {
     static associate(models) {
-      Comments.belongsTo(Model.Posts, {foreignKey: 'post_id'})
-      Comments.belongsTo(Model.Users, {foreignKey: 'user_id'})
+      Comments.belongsTo(models.Posts, {foreignKey: 'post_id'})
+      Comments.belongsTo(models.Users, {foreignKey: 'user_id'})
     }
   }
   Comments.init({
