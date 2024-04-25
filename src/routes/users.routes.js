@@ -14,7 +14,10 @@ router
 
 router.post('/users/login', usersController.userLogin);
 
-router.put('/user/:id', authenticate, usersController.updateUser);
+router
+  .route('/user/:id')
+  .put(authenticate, usersController.updateUser)
+  .get(authenticate, usersController.getUserInfo)
 
 router
   .route('/block/user/:blocked_user_id')

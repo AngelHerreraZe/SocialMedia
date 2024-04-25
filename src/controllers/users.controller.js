@@ -131,3 +131,13 @@ exports.changePrivateStatus = catchAsync(async (req, res, next) => {
     throw error;
   }
 })
+
+exports.getUserInfo = catchAsync(async (req, res, next) => {
+  try {
+    const {id} = req.params;
+    const userInfo = await userServices.getUserInfo(id);
+    return res.json(userInfo);
+  } catch (error) {
+    throw error;
+  }
+})

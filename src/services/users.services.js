@@ -105,6 +105,17 @@ class UserServices {
       throw error;
     }
   }
+
+  static async getUserInfo(id){
+    try {
+      const userInfo = await db.Users.findOne({
+        where: { id }
+      });
+      return userInfo;
+    } catch (error) {
+      throw error;
+    }
+  }
 }
 
 module.exports = UserServices;
