@@ -10,4 +10,9 @@ router
     .route('/post')
     .post(upload.array("photosOrVideos",10), authenticate, postsController.createPost)
 
+router
+    .route('/post/:id')
+    .put(authenticate, postsController.updatePostInfo)
+    .delete(authenticate, postsController.deletePost)
+
 module.exports = router;

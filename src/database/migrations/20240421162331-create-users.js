@@ -42,6 +42,10 @@ module.exports = {
         type: Sequelize.BOOLEAN,
         defaultValue: false
       },
+      genre: {
+        type: Sequelize.ENUM("M","F"),
+        defaultValue: "M"
+      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE

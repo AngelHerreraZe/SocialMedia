@@ -10,7 +10,7 @@ router
   .route('/users')
   .post(createUserValidator, usersController.create)
   .put(upload.single('photo'), authenticate, usersController.updateProfilePhoto)
-  .delete(authenticate, usersController.userDelete);
+  .delete(authenticate, usersController.userDelete)
 
 router.post('/users/login', usersController.userLogin);
 
@@ -23,6 +23,7 @@ router
   .route('/block/user/:blocked_user_id')
   .post(authenticate, usersController.blockUser)
   .delete(authenticate, usersController.unblockUser)
+  .get(authenticate, usersController.getBlockedUser)
 
 router
     .route('/private/user')

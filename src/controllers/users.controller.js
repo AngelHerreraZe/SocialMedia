@@ -6,6 +6,7 @@ const { storage } = require('./../utils/firebase');
 const { ref, uploadBytes, getDownloadURL } = require('firebase/storage');
 const { status } = require('express/lib/response');
 const AuthServices = require('../services/auth.services');
+const { Op } = require('sequelize');
 
 exports.create = catchAsync(async (req, res, next) => {
   const { username, email, name, lastname, password, bio } = req.body;
@@ -137,6 +138,17 @@ exports.getUserInfo = catchAsync(async (req, res, next) => {
     const {id} = req.params;
     const userInfo = await userServices.getUserInfo(id);
     return res.json(userInfo);
+  } catch (error) {
+    throw error;
+  }
+})
+
+exports.getBlockedUser = catchAsync(async (req, res, next) => {
+  try {
+    const {blocked_user_id} = req.params;
+    const user_id = req.user.id
+    const userBlocked = await userServices.getBlockedUsers(blocked_user_id, user_id);
+    return res.json(userBlocked);
   } catch (error) {
     throw error;
   }

@@ -19,7 +19,7 @@ module.exports = {
         onDelete: 'SET NULL',
         onUpdate: 'CASCADE'
       },
-      desciption: {
+      description: {
         type: Sequelize.STRING
       },
       ubication: {

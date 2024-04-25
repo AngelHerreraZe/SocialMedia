@@ -116,6 +116,19 @@ class UserServices {
       throw error;
     }
   }
+
+  static async getBlockedUsers(blocked_user_id, user_id){
+    try {
+      const userBlocked = await db.Block_users.findOne({
+        where: {
+          [Op.and]: [{blocked_user_id}, {user_id}]
+        }
+      });
+      return userBlocked;
+    } catch (error) {
+      throw error;
+    }
+  }
 }
 
 module.exports = UserServices;

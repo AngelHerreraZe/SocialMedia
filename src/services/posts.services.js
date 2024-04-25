@@ -1,4 +1,7 @@
+const { getStorage } = require('firebase/storage');
 const db = require('./../database/models/index');
+const { storage } = require('../utils/firebase');
+const { where } = require('sequelize');
 
 class postServices {
   static async createPost(user_id, postInformation) {
@@ -9,13 +12,13 @@ class postServices {
         description,
         ubication,
       });
-      return post
+      return post;
     } catch (error) {
       throw error;
     }
   }
 
-  static async uploadMediaFilesPost(post_id, postInformation, imgRefs) {
+  static async uploadMediaFilesPost(post_id, imgRefs) {
     try {
       const arraryToCreate = [];
       for (let i = 0; i < imgRefs.length; i++) {
@@ -26,6 +29,47 @@ class postServices {
       }
       const result = await db.Media_post.bulkCreate(arraryToCreate);
       return result;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async updatePostInformation(id, informationToUpdate) {
+    try {
+      return await db.Posts.update(informationToUpdate, {
+        where: { id },
+      });
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async getImgUrls(post_id) {
+    try {
+      const imgUrls = await db.Media_post.findAll({
+        where: { post_id },
+      });
+      return imgUrls;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async deletPostMedia(post_id) {
+    try {
+      return await db.Media_post.destroy({
+        where: { post_id },
+      });
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async deletePost(id) {
+    try {
+      return await db.Posts.destroy({
+        where: { id },
+      });
     } catch (error) {
       throw error;
     }

@@ -51,7 +51,11 @@ module.exports = (sequelize, DataTypes) => {
     is_private: {
       type: DataTypes.BOOLEAN,
       defaultValue: false
-    }
+    },
+    genre: {
+      type: DataTypes.ENUM("M","F"),
+      defaultValue: "M"
+    },
   }, {
     sequelize,
     tableName: 'Users',
