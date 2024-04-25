@@ -33,10 +33,6 @@ module.exports = {
         type: Sequelize.TEXT,
         allowNull: false,
       },
-      total_comments: {
-        type: Sequelize.INTEGER,
-        defaultValue: 0
-      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE

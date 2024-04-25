@@ -27,11 +27,7 @@ module.exports = (sequelize, DataTypes) => {
     content: {
       type: DataTypes.TEXT,
       allowNull: false
-    },
-    total_comments: {
-      type: DataTypes.INTEGER,
-      defaultValue: 0
-    },
+    }
   }, {
     sequelize,
     modelName: 'Comments',

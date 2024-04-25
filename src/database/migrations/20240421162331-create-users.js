@@ -38,6 +38,10 @@ module.exports = {
         defaultValue: 'https://icons.veryicon.com/png/o/internet--web/prejudice/user-128.png',
         type: Sequelize.STRING
       },
+      is_private: {
+        type: Sequelize.BOOLEAN,
+        defaultValue: false
+      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE

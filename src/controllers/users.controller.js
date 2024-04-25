@@ -99,3 +99,35 @@ exports.updateUser = catchAsync(async (req, res, next) => {
     throw error;
   }
 });
+
+exports.blockUser = catchAsync(async (req, res, next) =>{
+  try {
+    const {blocked_user_id} = req.params;
+    const user_id = req.user.id;
+    await userServices.blockUser(blocked_user_id, user_id)
+    return res.status(200).send()
+  } catch (error) {
+    throw error;
+  }
+})
+
+exports.unblockUser = catchAsync(async (req, res, next) => {
+  try {
+    const {blocked_user_id} = req.params;
+    const user_id = req.user.id;
+    await userServices.unblockUser(blocked_user_id,user_id)
+    return res.status(403).send()
+  } catch (error) {
+    throw(error);
+  }
+})
+
+exports.changePrivateStatus = catchAsync(async (req, res, next) => {
+  try {
+    const {id} = req.user;
+    await userServices.changePrivateStatus(id)
+    return res.status(200).send()
+  } catch (error) {
+    throw error;
+  }
+})

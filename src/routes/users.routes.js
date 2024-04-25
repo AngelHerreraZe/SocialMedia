@@ -1,19 +1,28 @@
 const { Router } = require('express');
 const { createUserValidator } = require('../validators/users.validators');
 const usersController = require('../controllers/users.controller');
-const {upload} = require('./../utils/multer');
+const { upload } = require('./../utils/multer');
 const authenticate = require('../middlewares/auth.middleware');
 
 const router = Router();
 
 router
-    .route("/users")
-    .post(createUserValidator, usersController.create)
-    .put(upload.single('photo'), authenticate, usersController.updateProfilePhoto)
-    .delete(authenticate,usersController.userDelete)
+  .route('/users')
+  .post(createUserValidator, usersController.create)
+  .put(upload.single('photo'), authenticate, usersController.updateProfilePhoto)
+  .delete(authenticate, usersController.userDelete);
 
-router.post("/users/login", usersController.userLogin)
+router.post('/users/login', usersController.userLogin);
 
-router.put("/user/:id", authenticate, usersController.updateUser)
+router.put('/user/:id', authenticate, usersController.updateUser);
+
+router
+  .route('/block/user/:blocked_user_id')
+  .post(authenticate, usersController.blockUser)
+  .delete(authenticate, usersController.unblockUser)
+
+router
+    .route('/private/user')
+    .put(authenticate, usersController.changePrivateStatus)
 
 module.exports = router;

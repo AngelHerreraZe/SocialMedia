@@ -47,6 +47,10 @@ module.exports = (sequelize, DataTypes) => {
     profile_img_url: {
       type: DataTypes.STRING,
       defaultValue: 'https://icons.veryicon.com/png/o/internet--web/prejudice/user-128.png'
+    },
+    is_private: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false
     }
   }, {
     sequelize,
