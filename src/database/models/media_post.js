@@ -3,12 +3,12 @@ const {
   Model
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class Media_post extends Model {
+  class Media_posts extends Model {
     static associate(models) {
-      Media_post.belongsTo(models.Posts, {foreignKey: 'post_id'})
+      Media_posts.belongsTo(models.Posts, {foreignKey: 'post_id'})
     }
   }
-  Media_post.init({
+  Media_posts.init({
     id: {
       allowNull: false,
       autoIncrement: true,
@@ -25,8 +25,8 @@ module.exports = (sequelize, DataTypes) => {
     }
   }, {
     sequelize,
-    modelName: 'Media_post',
-    tableName: 'Media_post'
+    modelName: 'Media_posts',
+    tableName: 'Media_posts'
   });
-  return Media_post;
+  return Media_posts;
 };

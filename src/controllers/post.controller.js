@@ -1,7 +1,7 @@
 const catchAsync = require('../utils/catchAsync');
 const postServices = require('../services/posts.services');
 const { storage } = require('../utils/firebase');
-const { uploadBytes, ref, deleteObject } = require('firebase/storage');
+const { uploadBytes, ref, deleteObject, getDownloadURL } = require('firebase/storage');
 const UserServices = require('../services/users.services');
 const followersServices = require('../services/followers.services');
 
@@ -63,12 +63,27 @@ exports.getHomePosts = catchAsync(async (req, res, next) => {
   try {
     const follower_id = req.user.id;
     const followeds = await followersServices.getFolloweds(follower_id);
-    const getHomePosts = []
-    for (let i = 0; i < followeds.length; i++) {
-      const result = await postServices.getHomePosts(followeds[i].user_id)
-      getHomePosts.push(result)
-    }
-    res.json(getHomePosts)
+    const postsPromises = followeds.map(async (followed) => {
+      return postServices.getPosts(followed.user_id);
+    });
+    const Posts = await Promise.all(postsPromises);
+    const postsIds = Posts.flat().map(post => post.id);
+    const imgUrlsPromises = postsIds.map(async (postId) => {
+      const imgUrls = await postServices.getImgUrls(postId);
+      return imgUrls[0];
+    });
+    const mediaPosts = await Promise.all(imgUrlsPromises);
+    const mediaPostPromises = mediaPosts.map(async (mediaImg) => {
+      const imgRef = ref(storage, mediaImg.media_url);
+      const url = await getDownloadURL(imgRef);
+      mediaImg.media_url = url;
+      return mediaImg;
+    });
+    const media = await Promise.all(mediaPostPromises);
+    res.json({
+      Posts,
+      media
+    });
   } catch (error) {
     throw error;
   }
