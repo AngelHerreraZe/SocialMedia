@@ -9,6 +9,7 @@ const router = Router();
 router
     .route('/post')
     .post(upload.array("photosOrVideos",10), authenticate, postsController.createPost)
+    .get(authenticate, postsController.getHomePosts)
 
 router
     .route('/post/:id')

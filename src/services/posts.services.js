@@ -47,7 +47,7 @@ class postServices {
   static async getImgUrls(post_id) {
     try {
       const imgUrls = await db.Media_post.findAll({
-        where: { post_id },
+        where: { post_id }
       });
       return imgUrls;
     } catch (error) {
@@ -70,6 +70,14 @@ class postServices {
       return await db.Posts.destroy({
         where: { id },
       });
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async getHomePosts(follower_id){
+    try {
+      
     } catch (error) {
       throw error;
     }

@@ -109,7 +109,8 @@ class UserServices {
   static async getUserInfo(id){
     try {
       const userInfo = await db.Users.findOne({
-        where: { id }
+        where: { id },
+        attributes: {exclude: ["createdAt", "updatedAt","genre","password"]}
       });
       return userInfo;
     } catch (error) {

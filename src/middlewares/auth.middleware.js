@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 require('dotenv').config()
 
 const authenticate = (req, res, next) => {
-    const token = req.headers["access-token"];
+    const token = req.headers["clonstagram-token"];
     if(!token){
         return next({
             status: 401,

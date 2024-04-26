@@ -2,6 +2,7 @@ const catchAsync = require('../utils/catchAsync');
 const postServices = require('../services/posts.services');
 const { storage } = require('../utils/firebase');
 const { uploadBytes, ref, deleteObject } = require('firebase/storage');
+const UserServices = require('../services/users.services');
 
 exports.createPost = catchAsync(async (req, res, next) => {
   try {
@@ -56,3 +57,11 @@ exports.deletePost = catchAsync(async (req, res, next) => {
     throw error;
   }
 });
+
+exports.getHomePosts = catchAsync(async (req, res, next) => {
+  try {
+    
+  } catch (error) {
+    throw error;
+  }
+})
