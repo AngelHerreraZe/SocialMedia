@@ -16,17 +16,9 @@ class followersServices {
     try {
       const followeds = await db.Followers.findAll({
         where: { follower_id },
-        include: [
-          {
-            model: db.Users,
-            attributes: ['id', 'username'],
-            include: [
-              {
-                model: db.Posts,
-              },
-            ],
-          },
-        ],
+        attributes: {
+          exclude: ['id', 'follower_id', 'bf', 'createdAt', 'updatedAt'],
+        },
       });
       return followeds;
     } catch (error) {

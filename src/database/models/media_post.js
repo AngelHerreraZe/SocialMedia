@@ -26,6 +26,7 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'Media_post',
+    tableName: 'Media_post'
   });
   return Media_post;
 };

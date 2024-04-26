@@ -3,6 +3,7 @@ const postServices = require('../services/posts.services');
 const { storage } = require('../utils/firebase');
 const { uploadBytes, ref, deleteObject } = require('firebase/storage');
 const UserServices = require('../services/users.services');
+const followersServices = require('../services/followers.services');
 
 exports.createPost = catchAsync(async (req, res, next) => {
   try {
@@ -60,7 +61,14 @@ exports.deletePost = catchAsync(async (req, res, next) => {
 
 exports.getHomePosts = catchAsync(async (req, res, next) => {
   try {
-    
+    const follower_id = req.user.id;
+    const followeds = await followersServices.getFolloweds(follower_id);
+    const getHomePosts = []
+    for (let i = 0; i < followeds.length; i++) {
+      const result = await postServices.getHomePosts(followeds[i].user_id)
+      getHomePosts.push(result)
+    }
+    res.json(getHomePosts)
   } catch (error) {
     throw error;
   }
