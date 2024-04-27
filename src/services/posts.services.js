@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const db = require('./../database/models/index');
 
 class postServices {
@@ -89,9 +90,56 @@ class postServices {
   static async getPost(id) {
     try {
       const result = await db.Posts.findOne({
-        where: { id }
+        where: { id },
       });
       return result;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async likePost(post_id, user_id) {
+    try {
+      await db.Likes.create({
+        post_id,
+        user_id,
+      });
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async getPostLikes(post_id) {
+    try {
+      const result = await db.Likes.findAll({
+        where: { post_id },
+      });
+      return result;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async likedConfirmation(post_id, user_id) {
+    try {
+      const result = await db.Likes.findOne({
+        where: {
+          [Op.and]: [{ post_id }, { user_id }],
+        },
+      });
+      return result;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async deleteLike(post_id, user_id) {
+    try {
+      return await db.Likes.destroy({
+        where: {
+          [Op.and]: [{ user_id }, { post_id }],
+        },
+      });
     } catch (error) {
       throw error;
     }

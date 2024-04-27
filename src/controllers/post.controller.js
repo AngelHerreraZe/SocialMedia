@@ -98,8 +98,39 @@ exports.getPost = catchAsync(async (req, res, next) => {
   try {
     const { id } = req.params;
     const result = await postServices.getPost(id);
-    const media = await postServices.getImgUrls(id)
+    const media = await postServices.getImgUrls(id);
     return res.json(result);
+  } catch (error) {
+    throw error;
+  }
+});
+
+exports.likePost = catchAsync(async (req, res, next) => {
+  try {
+    const { post_id } = req.params;
+    const user_id = req.user.id;
+    const alreadyLiked = await postServices.likedConfirmation(post_id, user_id);
+    if (alreadyLiked) {
+      await postServices.deleteLike(post_id, user_id);
+      return res.status(204).send()
+    } else {
+      await postServices.likePost(user_id, post_id);
+      return res.status(200).send();
+    }
+  } catch (error) {
+    throw error;
+  }
+});
+
+exports.getPostLikes = catchAsync(async (req, res, next) => {
+  try {
+    const { post_id } = req.params;
+    const postLikes = await postServices.getPostLikes(post_id);
+    const totalLikes = postLikes.length;
+    return res.json({
+      totalLikes,
+      postLikes,
+    });
   } catch (error) {
     throw error;
   }
