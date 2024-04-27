@@ -46,8 +46,8 @@ class postServices {
       const imgUrls = await db.Media_posts.findAll({
         where: { post_id },
         attributes: {
-          exclude: ["id"]
-        }
+          exclude: ['id'],
+        },
       });
       return imgUrls;
     } catch (error) {
@@ -79,6 +79,17 @@ class postServices {
     try {
       const result = await db.Posts.findAll({
         where: { user_id },
+      });
+      return result;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async getPost(id) {
+    try {
+      const result = await db.Posts.findOne({
+        where: { id }
       });
       return result;
     } catch (error) {

@@ -15,5 +15,6 @@ router
     .route('/post/:id')
     .put(authenticate, postsController.updatePostInfo)
     .delete(authenticate, postsController.deletePost)
+    .get(authenticate, postsController.getPost)
 
 module.exports = router;

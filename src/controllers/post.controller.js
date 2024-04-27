@@ -1,7 +1,12 @@
 const catchAsync = require('../utils/catchAsync');
 const postServices = require('../services/posts.services');
 const { storage } = require('../utils/firebase');
-const { uploadBytes, ref, deleteObject, getDownloadURL } = require('firebase/storage');
+const {
+  uploadBytes,
+  ref,
+  deleteObject,
+  getDownloadURL,
+} = require('firebase/storage');
 const UserServices = require('../services/users.services');
 const followersServices = require('../services/followers.services');
 
@@ -42,18 +47,18 @@ exports.updatePostInfo = catchAsync(async (req, res, next) => {
 exports.deletePost = catchAsync(async (req, res, next) => {
   try {
     const { id } = req.params;
-    const mediaPostContent = await postServices.getImgUrls(id)
-    const imgRefs = []
-    for (let i = 0; i < mediaPostContent.length; i++){
-      imgRefs.push(mediaPostContent[i].media_url)
+    const mediaPostContent = await postServices.getImgUrls(id);
+    const imgRefs = [];
+    for (let i = 0; i < mediaPostContent.length; i++) {
+      imgRefs.push(mediaPostContent[i].media_url);
     }
     for (const img of imgRefs) {
-      const desertRef = ref(storage, img)
+      const desertRef = ref(storage, img);
       await deleteObject(desertRef);
     }
     await postServices.deletPostMedia(id);
-    await postServices.deletePost(id)
-    return res.status(204).send()
+    await postServices.deletePost(id);
+    return res.status(204).send();
   } catch (error) {
     throw error;
   }
@@ -67,7 +72,7 @@ exports.getHomePosts = catchAsync(async (req, res, next) => {
       return postServices.getPosts(followed.user_id);
     });
     const Posts = await Promise.all(postsPromises);
-    const postsIds = Posts.flat().map(post => post.id);
+    const postsIds = Posts.flat().map((post) => post.id);
     const imgUrlsPromises = postsIds.map(async (postId) => {
       const imgUrls = await postServices.getImgUrls(postId);
       return imgUrls[0];
@@ -82,9 +87,20 @@ exports.getHomePosts = catchAsync(async (req, res, next) => {
     const media = await Promise.all(mediaPostPromises);
     res.json({
       Posts,
-      media
+      media,
     });
   } catch (error) {
     throw error;
   }
-})
+});
+
+exports.getPost = catchAsync(async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const result = await postServices.getPost(id);
+    const media = await postServices.getImgUrls(id)
+    return res.json(result);
+  } catch (error) {
+    throw error;
+  }
+});
