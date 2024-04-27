@@ -23,13 +23,60 @@ exports.followUser = catchAsync(async (req, res, next) => {
 exports.getFolloweds = catchAsync(async (req, res, next) => {
   try {
     const follower_id = req.user.id;
-    console.log(follower_id);
     const followeds = await followersServices.getFolloweds(follower_id);
     const followedsLength = followeds.length;
     return res.json({
       followedsLength,
       followeds,
     });
+  } catch (error) {
+    throw error;
+  }
+});
+
+exports.getFollowers = catchAsync(async (req, res, next) => {
+  try {
+    const user_id = req.user.id;
+    const followers = await followersServices.getFollowers(user_id);
+    return res.json(followers);
+  } catch (error) {
+    throw error;
+  }
+});
+
+exports.unfollowUser = catchAsync(async (req, res, next) => {
+  try {
+    const { user_id } = req.params;
+    const follower_id = req.user.id;
+    if (Number(user_id) === Number(follower_id)) {
+      next({
+        status: 403,
+        message: "user_id and follower_id can't be the same",
+        errorName: 'Forbiden unfollow',
+      });
+    } else {
+      await followersServices.unfollowUser(user_id, follower_id);
+      return res.status(204).send();
+    }
+  } catch (error) {
+    throw error;
+  }
+});
+
+exports.changeBfStatus = catchAsync(async (req, res, next) => {
+  try {
+    const { user_id } = req.params;
+    const follower_id = req.user.id;
+    if (Number(user_id) === Number(follower_id)) {
+      next({
+        status: 403,
+        message: "user_id and follower_id can't be the same",
+        errorName: 'Forbiden status change',
+      });
+    } else {
+      await followersServices.changeBfStatus(user_id, follower_id);
+      return res.status(200).send();
+    }
   } catch (error) {
     throw error;
   }
