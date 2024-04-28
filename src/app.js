@@ -1,5 +1,7 @@
 const cors = require('cors');
 const express = require('express');
+const http = require('http');
+const socketIo = require('socket.io');
 const helmet = require('helmet');
 const hpp = require('hpp');
 const morgan = require('morgan');
@@ -9,6 +11,16 @@ const ApiRoutes = require('./routes');
 const errorHandlerRouter = require('./routes/error.handler.routes');
 
 const app = express();
+const server = http.createServer(app);
+const io = socketIo(server);
+
+io.on('conection', (socket) => {
+  console.log('Nuevo cliente conectado');
+
+  socket.on('disconect',() => {
+    console.log('Cliente desconectado');
+  })
+})
 
 const limiter = rateLimit({
   max: 100000,

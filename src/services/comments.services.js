@@ -42,8 +42,26 @@ class commentsServices {
     try {
       const result = await db.Comments.findAll({
         where: { post_id },
+        include: [
+          {
+            model: db.Replys,
+          },
+        ],
       });
       return result;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async createReply(comment_id, replyInfo, user_id) {
+    try {
+      const { reply_content } = replyInfo;
+      return await db.Replys.create({
+        reply_content,
+        comment_id,
+        user_id,
+      });
     } catch (error) {
       throw error;
     }

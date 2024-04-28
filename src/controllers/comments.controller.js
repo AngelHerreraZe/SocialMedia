@@ -45,3 +45,15 @@ exports.getPostComments = catchAsync(async (req, res, next) => {
     throw error;
   }
 });
+
+exports.createReply = catchAsync(async (req, res, next) => {
+  try {
+    const { comment_id } = req.params;
+    const replyInfo = req.body;
+    const user_id = req.user.id;
+    await commentsServices.createReply(comment_id, replyInfo, user_id);
+    return res.status(200).send();
+  } catch (error) {
+    throw error;
+  }
+});

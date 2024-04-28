@@ -14,4 +14,8 @@ router
     .put(authenticate, commentController.updateComment)
     .delete(authenticate, commentController.deleteComment)
 
+router
+    .route('/reply/:comment_id')
+    .post(authenticate, commentController.createReply)
+
 module.exports = router;
