@@ -98,7 +98,50 @@ exports.getPost = catchAsync(async (req, res, next) => {
   try {
     const { id } = req.params;
     const result = await postServices.getPost(id);
-    const media = await postServices.getImgUrls(id);
+
+    // Procesar imágenes de los medios de publicación
+    result.Media_posts = await Promise.all(
+      result.Media_posts.map(async (post) => {
+        const imgRef = ref(storage, post.dataValues.media_url);
+        post.dataValues.media_url = await getDownloadURL(imgRef);
+        return post;
+      })
+    );
+
+    // Procesar imágenes de los usuarios que dieron "Me gusta"
+    result.Likes.User = await Promise.all(
+      result.Likes.map(async (like) => {
+        const imgRef = ref(storage, like.User.dataValues.profile_img_url);
+        like.User.dataValues.profile_img_url = await getDownloadURL(imgRef);
+        return like.User;
+      })
+    );
+
+    // Procesar imágenes de los usuarios que comentaron
+    result.Comments.forEach(async (comment) => {
+      const imgRef = ref(storage, comment.User.dataValues.profile_img_url);
+      comment.User.dataValues.profile_img_url = await getDownloadURL(imgRef);
+    });
+
+    // Procesar imágenes de los usuarios que respondieron
+    result.Replys = await Promise.all(
+      result.Comments.filter((comment) => comment.Replys.length > 0).map(
+        async (comment) =>
+          Promise.all(
+            comment.Replys.map(async (reply) => {
+              const imgRef = ref(
+                storage,
+                reply.User.dataValues.profile_img_url
+              );
+              reply.User.dataValues.profile_img_url = await getDownloadURL(
+                imgRef
+              );
+              return reply.User;
+            })
+          )
+      )
+    );
+
     return res.json(result);
   } catch (error) {
     throw error;
@@ -112,7 +155,7 @@ exports.likePost = catchAsync(async (req, res, next) => {
     const alreadyLiked = await postServices.likedConfirmation(post_id, user_id);
     if (alreadyLiked) {
       await postServices.deleteLike(post_id, user_id);
-      return res.status(204).send()
+      return res.status(204).send();
     } else {
       await postServices.likePost(user_id, post_id);
       return res.status(200).send();

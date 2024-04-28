@@ -80,6 +80,11 @@ class postServices {
     try {
       const result = await db.Posts.findAll({
         where: { user_id },
+        include: [
+          {
+            model: db.Likes,
+          },
+        ],
       });
       return result;
     } catch (error) {
@@ -91,6 +96,56 @@ class postServices {
     try {
       const result = await db.Posts.findOne({
         where: { id },
+        include: [
+          {
+            model: db.Likes,
+            attributes: {
+              exclude: ['id', 'createdAt', 'updatedAt'],
+            },
+            include: {
+              model: db.Users,
+              attributes: {
+                exclude: [
+                  'email',
+                  'password',
+                  'bio',
+                  'is_private',
+                  'genre',
+                  'createdAt',
+                  'updatedAt',
+                ],
+              },
+            },
+          },
+          {
+            model: db.Media_posts,
+          },
+          {
+            model: db.Comments,
+            include: [
+              {
+                model: db.Replys,
+                include: {
+                  model: db.Users,
+                  attributes: {
+                    exclude: [
+                      'email',
+                      'password',
+                      'bio',
+                      'is_private',
+                      'genre',
+                      'createdAt',
+                      'updatedAt',
+                    ],
+                  },
+                },
+              },
+              { model: db.Users,
+                attributes: ['id', 'name', 'lastname', 'profile_img_url'], 
+              },
+            ],
+          },
+        ],
       });
       return result;
     } catch (error) {

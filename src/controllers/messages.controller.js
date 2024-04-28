@@ -49,19 +49,14 @@ exports.getConversation = catchAsync(async (req, res, next) => {
       receiver_id,
       sender_id
     );
-    const usersProfilesImgsPromises = result.map(async (userProfileImg) => {
-      const userProfileImgPromises = Object.values(userProfileImg).map(async (profileImg) => {
-        const imgRef = ref(storage, profileImg.profile_img_url);
-        const url = await getDownloadURL(imgRef);
-        result.User.profile_img_url = url;
-        return profileImg;
-      });
-      const userProfileImgResolved = await Promise.all(userProfileImgPromises)
-      userProfileImg.User = userProfileImgResolved
-      return userProfileImg;
-    });
-    const userProfilesImgsResolved = await Promise.all(usersProfilesImgsPromises)
-    return res.json(userProfilesImgsResolved);
+    const usersInfo = await Promise.all(result.map(async item => {
+      const imgRef = ref(storage, item.User.profile_img_url);
+      const url = await getDownloadURL(imgRef);
+      item.User.profile_img_url = url;
+      return item.User;
+    }));
+    result.User = usersInfo
+    return res.json(result);
   } catch (error) {
     throw error;
   }

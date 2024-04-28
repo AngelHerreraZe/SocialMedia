@@ -7,7 +7,8 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       Posts.hasMany(models.Media_posts, {foreignKey: 'post_id'})
       Posts.belongsTo(models.Users, {foreignKey: 'user_id'});
-      Posts.hasOne(models.Comments, {foreignKey: 'post_id'});
+      Posts.hasMany(models.Comments, {foreignKey: 'post_id'});
+      Posts.hasMany(models.Likes, {foreignKey: 'post_id'})
     }
   }
   Posts.init({
