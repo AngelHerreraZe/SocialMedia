@@ -18,10 +18,20 @@ exports.create = catchAsync(async (req, res, next) => {
     password,
     bio,
   });
+  await transporter.sendMail({
+    from: process.env.MAIL_USER,
+    to: user.email,
+    subject: 'Gracias por registrarte.',
+    html: `
+            <p> Hola ${user.username}, <br>
+            Bienvenido a nuestra red social.<br>                
+            Recuerda que me puedes contactar al correo: angelherrera1996@gmail.com.<br>
+            </p>
+          `,
+  });
   return res.status(201).json({
     status: 'success',
     message: 'User created successfully',
-    user,
   });
 });
 
@@ -86,10 +96,10 @@ exports.updateUser = catchAsync(async (req, res, next) => {
   try {
     const { id } = req.params;
     const updatedInfo = req.body;
-    if(Number(id) === Number(req.user.id)) {
-      await userServices.updateUser(id, updatedInfo)
+    if (Number(id) === Number(req.user.id)) {
+      await userServices.updateUser(id, updatedInfo);
       return res.status(204).send();
-    } else{
+    } else {
       next({
         status: 403,
         message: "The phrase doesn't match",
@@ -101,55 +111,58 @@ exports.updateUser = catchAsync(async (req, res, next) => {
   }
 });
 
-exports.blockUser = catchAsync(async (req, res, next) =>{
+exports.blockUser = catchAsync(async (req, res, next) => {
   try {
-    const {blocked_user_id} = req.params;
+    const { blocked_user_id } = req.params;
     const user_id = req.user.id;
-    await userServices.blockUser(blocked_user_id, user_id)
-    return res.status(200).send()
+    await userServices.blockUser(blocked_user_id, user_id);
+    return res.status(200).send();
   } catch (error) {
     throw error;
   }
-})
+});
 
 exports.unblockUser = catchAsync(async (req, res, next) => {
   try {
-    const {blocked_user_id} = req.params;
+    const { blocked_user_id } = req.params;
     const user_id = req.user.id;
-    await userServices.unblockUser(blocked_user_id,user_id)
-    return res.status(403).send()
-  } catch (error) {
-    throw(error);
-  }
-})
-
-exports.changePrivateStatus = catchAsync(async (req, res, next) => {
-  try {
-    const {id} = req.user;
-    await userServices.changePrivateStatus(id)
-    return res.status(200).send()
+    await userServices.unblockUser(blocked_user_id, user_id);
+    return res.status(403).send();
   } catch (error) {
     throw error;
   }
-})
+});
+
+exports.changePrivateStatus = catchAsync(async (req, res, next) => {
+  try {
+    const { id } = req.user;
+    await userServices.changePrivateStatus(id);
+    return res.status(200).send();
+  } catch (error) {
+    throw error;
+  }
+});
 
 exports.getUserInfo = catchAsync(async (req, res, next) => {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
     const userInfo = await userServices.getUserInfo(id);
     return res.json(userInfo);
   } catch (error) {
     throw error;
   }
-})
+});
 
 exports.getBlockedUser = catchAsync(async (req, res, next) => {
   try {
-    const {blocked_user_id} = req.params;
-    const user_id = req.user.id
-    const userBlocked = await userServices.getBlockedUsers(blocked_user_id, user_id);
+    const { blocked_user_id } = req.params;
+    const user_id = req.user.id;
+    const userBlocked = await userServices.getBlockedUsers(
+      blocked_user_id,
+      user_id
+    );
     return res.json(userBlocked);
   } catch (error) {
     throw error;
   }
-})
+});

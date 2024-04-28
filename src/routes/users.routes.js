@@ -6,6 +6,22 @@ const authenticate = require('../middlewares/auth.middleware');
 
 const router = Router();
 
+/**
+ * @swagger
+ * components:
+ *  securitySchemes:
+ *    bearerAuth:
+ *      type: http
+ *      scheme: bearer
+ *      bearerFormat: JWT
+ *  schemas:
+ *    Auth:
+ *      type: object
+*       properties:
+          
+ *  
+*/
+
 router
   .route('/users')
   .post(createUserValidator, usersController.create)
