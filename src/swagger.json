@@ -157,6 +157,49 @@
             }
           }
         ]
+      },
+      "delete": {
+        "tags": ["Delete the user"],
+        "description": "This endpoint delete user from the database, we took the user information from the 'clonstagram-token' and the phrase is for confirmation and came from the front",
+        "sumary": "Delete user",
+        "responses": {
+          "204": {}
+        },
+        "requestBody": {
+          "description": "Delete user",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phrase": {
+                    "type": "string",
+                    "description": "Always must be 'Eliminar mi cuenta'",
+                    "example": "Eliminar mi cuenta"
+                  }
+                },
+                "required": ["phrase"]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]        
       }
     },
     "/api/v1/users/login": {
@@ -193,6 +236,65 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/users/:id": {
+      "post": {
+        "tags": ["Edit user information"],
+        "description": "This endpoint allows to the user to modify all the information except for the username, is_private and password",
+        "summary": "Edit information",
+        "responses": {
+          "204": {}
+        },
+        "requestBody": {
+          "description": "Fields to modify",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the user",
+                    "example": "Juan"
+                  },
+                  "lastname": {
+                    "type": "string",
+                    "description": "Last name of the user",
+                    "example": "Perez"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "New email",
+                    "example": "mail@email.com"
+                  },
+                  "bio": {
+                    "type": "string",
+                    "description": "New bio",
+                    "example": "Nueva bio"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     }
   }
