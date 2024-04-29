@@ -1,0 +1,199 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Clonstagram API",
+    "version": "1.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Must be unique",
+            "example": "AngelHe"
+          },
+          "email": {
+            "type": "string",
+            "description": "Must be unique",
+            "example": "angelherrera1996@gmail.com"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the user",
+            "example": "Angel"
+          },
+          "lastname": {
+            "type": "string",
+            "description": "Last name of the user",
+            "example": "Herrera"
+          },
+          "password": {
+            "type": "string",
+            "description": "Must contain at least 8 characters",
+            "example": "password123"
+          },
+          "bio": {
+            "type": "string",
+            "description": "Bio showed in the profile",
+            "example": "Hola mi nombre es Angel!"
+          },
+          "is_private": {
+            "type": "boolean",
+            "description": "Default value false",
+            "example": false
+          },
+          "genre": {
+            "type": "string",
+            "description": "Allows only 'M' or 'F'",
+            "example": "M"
+          }
+        },
+        "required": ["username", "email", "name", "lastname", "password"]
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "userInfo": {
+            "type": "string",
+            "description": "Can be username or email",
+            "example": "LilianaQuiroz"
+          },
+          "password": {
+            "type": "string",
+            "description": "password",
+            "example": "password123"
+          }
+        },
+        "required": ["userInfo", "password"]
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/users": {
+      "post": {
+        "tags": ["Users"],
+        "description": "This endpoint is for the creation of the users",
+        "summary": "Create user",
+        "responses": {
+          "200": {
+            "description": "Successful login",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "messages": {
+                      "type": "string",
+                      "example": "User created successfully"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "Fields to create a new user in the clonstagram",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Change profile photo"],
+        "description": "This endpoint allows to change the profile photo",
+        "summary": "Change profile photo",
+        "responses": {
+          "200": {}
+        },
+        "requestBody": {
+          "description": "Change the profile photo",
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "photo": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/users/login": {
+      "post": {
+        "tags": ["Users login"],
+        "description": "This endpoint allows user to login",
+        "summary": "Login to account",
+        "responses": {
+          "200": {
+            "description": "Successful login",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "Fields to login into the clonstagram",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -7,7 +7,8 @@ const rateLimit = require('express-rate-limit');
 const xss = require('xss-clean');
 const ApiRoutes = require('./routes');
 const errorHandlerRouter = require('./routes/error.handler.routes');
-const v1SwaggerDocs = require('./docs/swagger');
+const swaggerUi = require("swagger-ui-express");
+const swaggerDoc = require("./swagger.json");
 
 const app = express();
 
@@ -21,6 +22,7 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
+app.use("/api/v1/docs", swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 app.use(helmet());
 app.use(express.json());
 app.use(cors());
@@ -28,7 +30,6 @@ app.use(xss());
 app.use(hpp());
 
 app.use('/api/v1', limiter);
-v1SwaggerDocs(app, process.env.PORT)
 
 
 ApiRoutes(app);
