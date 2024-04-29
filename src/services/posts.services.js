@@ -83,6 +83,9 @@ class postServices {
         include: [
           {
             model: db.Likes,
+            attributes: {
+              exclude: ["post_id", 'createdAt', 'updatedAt']
+            }
           },
         ],
       });
@@ -159,17 +162,6 @@ class postServices {
         post_id,
         user_id,
       });
-    } catch (error) {
-      throw error;
-    }
-  }
-
-  static async getPostLikes(post_id) {
-    try {
-      const result = await db.Likes.findAll({
-        where: { post_id },
-      });
-      return result;
     } catch (error) {
       throw error;
     }

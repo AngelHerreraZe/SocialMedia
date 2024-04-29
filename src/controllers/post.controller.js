@@ -74,15 +74,19 @@ exports.getHomePosts = catchAsync(async (req, res, next) => {
     const Posts = await Promise.all(postsPromises);
     const postsIds = Posts.flat().map((post) => post.id);
     const imgUrlsPromises = postsIds.map(async (postId) => {
+      console.log(postId);
       const imgUrls = await postServices.getImgUrls(postId);
-      return imgUrls[0];
+      return imgUrls;
     });
     const mediaPosts = await Promise.all(imgUrlsPromises);
     const mediaPostPromises = mediaPosts.map(async (mediaImg) => {
-      const imgRef = ref(storage, mediaImg.media_url);
-      const url = await getDownloadURL(imgRef);
-      mediaImg.media_url = url;
-      return mediaImg;
+      const imgUrls = mediaImg.map(async (url) => {
+        const imgRef = ref(storage, url.media_url);
+        const downloadUrl = await getDownloadURL(imgRef);
+        url.media_url = downloadUrl;
+        return url;
+      });
+      return Promise.all(imgUrls);
     });
     const media = await Promise.all(mediaPostPromises);
     res.json({
@@ -160,20 +164,6 @@ exports.likePost = catchAsync(async (req, res, next) => {
       await postServices.likePost(user_id, post_id);
       return res.status(200).send();
     }
-  } catch (error) {
-    throw error;
-  }
-});
-
-exports.getPostLikes = catchAsync(async (req, res, next) => {
-  try {
-    const { post_id } = req.params;
-    const postLikes = await postServices.getPostLikes(post_id);
-    const totalLikes = postLikes.length;
-    return res.json({
-      totalLikes,
-      postLikes,
-    });
   } catch (error) {
     throw error;
   }

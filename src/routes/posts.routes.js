@@ -20,6 +20,5 @@ router
 router
     .route('/post/:post_id/like')
     .post(authenticate, postsController.likePost)
-    .get(authenticate, postsController.getPostLikes)
 
 module.exports = router;

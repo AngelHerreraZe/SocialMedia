@@ -147,6 +147,9 @@ exports.getUserInfo = catchAsync(async (req, res, next) => {
   try {
     const { id } = req.params;
     const userInfo = await userServices.getUserInfo(id);
+    const imgRef = ref(storage, userInfo.profile_img_url);
+    const img = await getDownloadURL(imgRef);
+    userInfo.profile_img_url = img;
     return res.json(userInfo);
   } catch (error) {
     throw error;

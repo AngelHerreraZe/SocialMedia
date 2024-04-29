@@ -122,7 +122,10 @@ class UserServices {
     try {
       const userBlocked = await db.Block_users.findOne({
         where: {
-          [Op.and]: [{blocked_user_id}, {user_id}]
+          [Op.and]: [{user_id}]
+        },
+        attributes: {
+          exclude: ['id', 'createdAt', 'updatedAt']
         }
       });
       return userBlocked;

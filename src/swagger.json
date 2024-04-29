@@ -74,6 +74,20 @@
           }
         },
         "required": ["userInfo", "password"]
+      },
+      "Posts": {
+        "type": "object",
+        "properties": {
+          "PhotosOrVideos": {
+            "type": "multipart/form-data",
+            "description": "Max 10 for upload"
+          },
+          "description":{
+            "type": "string",
+            "description": "Description of the post",
+            "Example": "Post from the beach!"
+          }
+        }
       }
     }
   },
@@ -118,7 +132,7 @@
         }
       },
       "put": {
-        "tags": ["Change profile photo"],
+        "tags": ["Users"],
         "description": "This endpoint allows to change the profile photo",
         "summary": "Change profile photo",
         "responses": {
@@ -159,7 +173,7 @@
         ]
       },
       "delete": {
-        "tags": ["Delete the user"],
+        "tags": ["Users"],
         "description": "This endpoint delete user from the database, we took the user information from the 'clonstagram-token' and the phrase is for confirmation and came from the front",
         "sumary": "Delete user",
         "responses": {
@@ -204,7 +218,7 @@
     },
     "/api/v1/users/login": {
       "post": {
-        "tags": ["Users login"],
+        "tags": ["Users"],
         "description": "This endpoint allows user to login",
         "summary": "Login to account",
         "responses": {
@@ -239,8 +253,8 @@
       }
     },
     "/api/v1/users/:id": {
-      "post": {
-        "tags": ["Edit user information"],
+      "put": {
+        "tags": ["Users"],
         "description": "This endpoint allows to the user to modify all the information except for the username, is_private and password",
         "summary": "Edit information",
         "responses": {
@@ -275,6 +289,249 @@
                     "example": "Nueva bio"
                   }
                 }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get":{
+        "tags": ["Users"],
+        "description": "Get user info",
+        "sumary": "Get user info",
+        "responses":{
+          "200":{
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "username": {
+                      "type": "integer",
+                      "example": "LilianaQuiroz"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "email@email.com"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Liliana"
+                    },
+                    "lastname": {
+                      "type": "string",
+                      "example": "Quiroz"
+                    },
+                    "bio": {
+                      "type": "string",
+                      "example": "bio del usuario"
+                    },
+                    "profile_img_url": {
+                      "type": "string",
+                      "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg?alt=media&token=b99c5dd7-b98f-432e-bd6b-8eb8fb8e3591"
+                    },
+                    "is_private": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/block/users/:blocked_user_id": {
+      "post": {
+        "tags": ["Users"],
+        "description": "This endpoint allows to the user block another user",
+        "summary": "Block user",
+        "responses": {
+          "200": {}
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete":{
+        "tags": ["Users"],
+        "description": "This endpoint allows to the user to unblock another user",
+        "sumary": "Unblock User",
+        "responses": {
+          "204": {}
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get":{
+        "tags": ["Users"],
+        "description": "This endpoint checks if the user has another user blocked",
+        "sumary": "Get user blocked",
+        "responses":{
+          "200":{
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "blocked_user": {
+                      "type": "integer",
+                      "example": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/private/user": {
+      "put":{
+        "tags": ["Users"],
+        "description": "This endpoint change the is_private value",
+        "sumary": "Change private status",
+        "responses":{
+          "200":{
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/post":{
+      "post": {
+        "tags": ["Posts"],
+        "description": "This endpoint allows to create post",
+        "sumary": "Create post",
+        "responses":{
+          "200":{
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "description": "Create post",
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "photosOrVideos": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Description of the post",
+                    "Example": "Post from the beach!"
+                  }
+                },
+                "required": ["files"]
               }
             }
           }
