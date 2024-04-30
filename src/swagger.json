@@ -552,6 +552,116 @@
             }
           }
         ]
+      },
+      "get": {
+        "tags": ["Posts"],
+        "description": "Get home posts",
+        "sumary": "Get home posts",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Posts": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {"type": "integer"},
+                            "user_id": {"type": "integer"},
+                            "description": {"type": "string"},
+                            "ubication": {"type": "string"},
+                            "createdAt": {"type": "string", "format": "date-time"},
+                            "updatedAt": {"type": "string", "format": "date-time"},
+                            "Likes": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {"type": "integer"},
+                                  "user_id": {"type": "integer"}
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "media": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "post_id": {"type": "integer"},
+                            "media_url": {"type": "string"},
+                            "createdAt": {"type": "string", "format": "date-time"},
+                            "updatedAt": {"type": "string", "format": "date-time"}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/post/:id": {
+      "put": {
+        "tags": ["Posts"],
+        "description": "Modify post",
+        "sumary": "Modify post",
+        "responses": {
+          "204": {}
+        },
+        "requestBody": {
+          "description": "Modify post information only",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "description": "New post description",
+                    "example": "New post description"
+                  },
+                  "ubication": {
+                    "type": "string",
+                    "description": "Ubication where the post was crated",
+                    "example": "Zapopan, Jalisco"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     }
   }
