@@ -88,6 +88,48 @@
             "Example": "Post from the beach!"
           }
         }
+      },
+      "Follows": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "description": "User id",
+            "example": 1
+          },
+          "follower_id": {
+            "type": "integer",
+            "description": "Follower id",
+            "example": 2
+          },
+          "bf": {
+            "type": "boolean",
+            "description": "Bf status",
+            "example": false
+          }
+        },
+        "required": ["user_id", "follower_id"]
+      },
+      "Comments": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "description": "User whos commenting",
+            "example": 1
+          },
+          "post_id": {
+            "type": "integer",
+            "description": "Post id where the user is commenting",
+            "example": 2
+          },
+          "content": {
+            "type": "string",
+            "description": "The comment",
+            "example": "Nice picture"
+          }
+        },
+        "required": ["user_id", "post_id", "content"]
       }
     }
   },
@@ -175,7 +217,7 @@
       "delete": {
         "tags": ["Users"],
         "description": "This endpoint delete user from the database, we took the user information from the 'clonstagram-token' and the phrase is for confirmation and came from the front",
-        "sumary": "Delete user",
+        "summary": "Delete user",
         "responses": {
           "204": {}
         },
@@ -252,7 +294,7 @@
         }
       }
     },
-    "/api/v1/users/:id": {
+    "/api/v1/user/{id}": {
       "put": {
         "tags": ["Users"],
         "description": "This endpoint allows to the user to modify all the information except for the username, is_private and password",
@@ -300,6 +342,16 @@
         ],
         "parameters": [
           {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the user to modify",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
             "name": "clonstagram-token",
             "in": "header",
             "description": "JWT Token for authentication",
@@ -313,7 +365,7 @@
       "get":{
         "tags": ["Users"],
         "description": "Get user info",
-        "sumary": "Get user info",
+        "summary": "Get user info",
         "responses":{
           "200":{
             "description": "OK",
@@ -367,6 +419,16 @@
         ],
         "parameters": [
           {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the user to get",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
             "name": "clonstagram-token",
             "in": "header",
             "description": "JWT Token for authentication",
@@ -378,7 +440,7 @@
         ]
       }
     },
-    "/api/v1/block/users/:blocked_user_id": {
+    "/api/v1/block/user/{blocked_user_id}": {
       "post": {
         "tags": ["Users"],
         "description": "This endpoint allows to the user block another user",
@@ -393,6 +455,16 @@
         ],
         "parameters": [
           {
+            "name": "blocked_user_id",
+            "in": "path",
+            "description": "ID of the user to block",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
             "name": "clonstagram-token",
             "in": "header",
             "description": "JWT Token for authentication",
@@ -406,7 +478,7 @@
       "delete":{
         "tags": ["Users"],
         "description": "This endpoint allows to the user to unblock another user",
-        "sumary": "Unblock User",
+        "summary": "Unblock User",
         "responses": {
           "204": {}
         },
@@ -416,6 +488,16 @@
           }
         ],
         "parameters": [
+          {
+            "name": "blocked_user_id",
+            "in": "path",
+            "description": "ID of the user to unblock",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
           {
             "name": "clonstagram-token",
             "in": "header",
@@ -430,7 +512,7 @@
       "get":{
         "tags": ["Users"],
         "description": "This endpoint checks if the user has another user blocked",
-        "sumary": "Get user blocked",
+        "summary": "Get user blocked",
         "responses":{
           "200":{
             "description": "OK",
@@ -460,6 +542,16 @@
         ],
         "parameters": [
           {
+            "name": "blocked_user_id",
+            "in": "path",
+            "description": "ID of the user to verify if is blocked",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
             "name": "clonstagram-token",
             "in": "header",
             "description": "JWT Token for authentication",
@@ -475,7 +567,7 @@
       "put":{
         "tags": ["Users"],
         "description": "This endpoint change the is_private value",
-        "sumary": "Change private status",
+        "summary": "Change private status",
         "responses":{
           "200":{
             "description": "OK"
@@ -503,7 +595,7 @@
       "post": {
         "tags": ["Posts"],
         "description": "This endpoint allows to create post",
-        "sumary": "Create post",
+        "summary": "Create post",
         "responses":{
           "200":{
             "description": "OK"
@@ -556,7 +648,7 @@
       "get": {
         "tags": ["Posts"],
         "description": "Get home posts",
-        "sumary": "Get home posts",
+        "summary": "Get home posts",
         "responses": {
           "200": {
             "description": "Successful response",
@@ -612,14 +704,30 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
-    "/api/v1/post/:id": {
+    "/api/v1/post/{id}": {
       "put": {
         "tags": ["Posts"],
         "description": "Modify post",
-        "sumary": "Modify post",
+        "summary": "Modify post",
         "responses": {
           "204": {}
         },
@@ -653,6 +761,16 @@
         ],
         "parameters": [
           {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the post to like",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
             "name": "clonstagram-token",
             "in": "header",
             "description": "JWT Token for authentication",
@@ -662,6 +780,717 @@
             }
           }
         ]
+      },
+      "get": {
+        "tags": ["Posts"],
+        "description": "Get single post",
+        "summary": "Get single post",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json":{
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Dump de fotos"
+                    },
+                    "ubication": {
+                      "type": "string",
+                      "example": "Zapopan, Jal"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2024-04-28T16:20:35.827Z"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2024-04-28T16:20:35.827Z"
+                    },
+                    "Likes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "user_id": {
+                            "type": "integer",
+                            "example": 2
+                          },
+                          "post_id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "User": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "example": 2
+                              },
+                              "username": {
+                                "type": "string",
+                                "example": "MiguelPerez"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Miguel"
+                              },
+                              "lastname": {
+                                "type": "string",
+                                "example": "Perez"
+                              },
+                              "profile_img_url": {
+                                "type": "string",
+                                "format": "uri",
+                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg?alt=media&token=9e753fa7-8e23-4c32-b78a-7c3358919d0a"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Media_posts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "post_id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "media_url": {
+                            "type": "string",
+                            "format": "uri",
+                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/posts-files%2Fpost_id-1-1.webp?alt=media&token=8a333670-173f-45a2-a4e2-44421e7d6b68"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-04-28T16:20:35.828Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-04-28T16:20:35.828Z"
+                          }
+                        }
+                      }
+                    },
+                    "Comments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "user_id": {
+                            "type": "integer",
+                            "example": 2
+                          },
+                          "post_id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "content": {
+                            "type": "string",
+                            "example": "Excelentes fotografias, felicidades!"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-04-28T16:20:35.831Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-04-28T16:20:35.831Z"
+                          },
+                          "Replys": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "example": 1
+                                },
+                                "comment_id": {
+                                  "type": "integer",
+                                  "example": 1
+                                },
+                                "reply_content": {
+                                  "type": "string",
+                                  "example": "Excelente mai"
+                                },
+                                "user_id": {
+                                  "type": "integer",
+                                  "example": 1
+                                },
+                                "createdAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "example": "2024-04-28T17:06:50.492Z"
+                                },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "example": "2024-04-28T17:06:50.492Z"
+                                },
+                                "User": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "example": 1
+                                    },
+                                    "username": {
+                                      "type": "string",
+                                      "example": "AngelHerrerZer"
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "example": "Angel"
+                                    },
+                                    "lastname": {
+                                      "type": "string",
+                                      "example": "Herrera Zermeño"
+                                    },
+                                    "profile_img_url": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg?alt=media&token=b99c5dd7-b98f-432e-bd6b-8eb8fb8e3591"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "User": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "example": 2
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Miguel"
+                              },
+                              "lastname": {
+                                "type": "string",
+                                "example": "Perez"
+                              },
+                              "profile_img_url": {
+                                "type": "string",
+                                "format": "uri",
+                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg?alt=media&token=9e753fa7-8e23-4c32-b78a-7c3358919d0a"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }                
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the post to like",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ] 
+      }
+    },
+    "/api/v1/post/{id}/like":{
+      "post":{
+        "tags": ["Posts"],
+        "description": "Like a post",
+        "summary": "Like a post",
+        "responses": {
+          "200":{
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the post to like",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/follow/{user_id}": {
+      "post":{
+        "tags": ["Follows"],
+        "description": "Follow user",
+        "summary": "Follow user",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "ID of the user to follow",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/followeds": {
+      "get": {
+        "tags": ["Follows"],
+        "description": "Get followeds users",
+        "summary": "Get followeds users",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json":{
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "followedsLength": {
+                      "type": "integer",
+                      "example": 3
+                    },
+                    "followeds": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "user_id": {
+                            "type": "integer",
+                            "example": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }                
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/followers": {
+      "get":{
+        "tags": ["Follows"],
+        "description": "Get the users how follows the logged user",
+        "summary": "Get the users how follows the logged user",
+        "responses": {
+          "200":{
+            "description": "OK",
+            "content": {
+              "application/json":{
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "follower_id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "user_id": {
+                        "type": "integer",
+                        "example": 3
+                      },
+                      "bf": {
+                        "type": "boolean",
+                        "example": false
+                      }
+                    }
+                  }
+                }                
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/unfollow/{user_id}": {
+      "delete": {
+        "tags": ["Follows"],
+        "description": "Unfollow user",
+        "summary": "Unfollow user",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "ID of the user to unfollow",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bf/{user_id}": {
+      "put": {
+        "tags": ["Follows"],
+        "description": "Change BF status",
+        "summary": "Change BF status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the user to change bf status",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/comment/{post_id}": {
+      "post": {
+        "tags": ["Comments"],
+        "description": "Create a comment in a specific post",
+        "summary": "Create a comment",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "description": "Fields to create a new user in the clonstagram",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comments"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "post_id",
+            "in": "path",
+            "description": "ID of the post where the comment will be created",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "tags": ["Comments"],
+        "description": "Create a comment in a specific post",
+        "summary": "Create a comment",
+        "parameters": [
+          {
+            "name": "post_id",
+            "in": "path",
+            "description": "ID del post",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comentarios obtenidos exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "user_id": {
+                        "type": "integer",
+                        "example": 2
+                      },
+                      "post_id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "content": {
+                        "type": "string",
+                        "example": "Excelentes fotografias, felicidades!"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-04-28T16:20:35.831Z"
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-04-28T16:20:35.831Z"
+                      },
+                      "Replys": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "comment_id": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "reply_content": {
+                              "type": "string",
+                              "example": "Excelente mai"
+                            },
+                            "user_id": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "example": "2024-04-28T17:06:50.492Z"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "example": "2024-04-28T17:06:50.492Z"
+                            },
+                            "User": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "example": 1
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "example": "Angel"
+                                },
+                                "lastname": {
+                                  "type": "string",
+                                  "example": "Herrera Zermeño"
+                                },
+                                "profile_img_url": {
+                                  "type": "string",
+                                  "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg?alt=media&token=b99c5dd7-b98f-432e-bd6b-8eb8fb8e3591"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "User": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 2
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Miguel"
+                          },
+                          "lastname": {
+                            "type": "string",
+                            "example": "Perez"
+                          },
+                          "profile_img_url": {
+                            "type": "string",
+                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg?alt=media&token=9e753fa7-8e23-4c32-b78a-7c3358919d0a"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

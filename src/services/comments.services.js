@@ -45,7 +45,17 @@ class commentsServices {
         include: [
           {
             model: db.Replys,
+            include: [
+              {
+                model: db.Users,
+                attributes: ["id", "name", "lastname", "profile_img_url"]
+              }
+            ]
           },
+          {
+            model: db.Users,
+            attributes: ["id", "name", "lastname", "profile_img_url"]
+          }
         ],
       });
       return result;

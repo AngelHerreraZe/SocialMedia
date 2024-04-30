@@ -1,5 +1,7 @@
+const { getDownloadURL, ref } = require('firebase/storage');
 const catchAsync = require('../utils/catchAsync');
 const commentsServices = require('./../services/comments.services');
+const { storage } = require('../utils/firebase');
 
 exports.createComment = catchAsync(async (req, res, next) => {
   try {
@@ -40,6 +42,20 @@ exports.getPostComments = catchAsync(async (req, res, next) => {
   try {
     const { post_id } = req.params;
     const result = await commentsServices.getPostComments(post_id);
+    await Promise.all(
+      result.map(async (comment) => {
+        const userImgRef = ref(storage, comment.User.profile_img_url);
+        const userImg = await getDownloadURL(userImgRef);
+        comment.User.profile_img_url = userImg;
+        await Promise.all(
+          comment.Replys.map(async (reply) => {
+            const replyUserImgRef = ref(storage, reply.User.profile_img_url);
+            const replyUserImg = await getDownloadURL(replyUserImgRef);
+            reply.User.profile_img_url = replyUserImg;
+          })
+        );
+      })
+    );
     return res.json(result);
   } catch (error) {
     throw error;
