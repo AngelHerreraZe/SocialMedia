@@ -644,7 +644,7 @@
                     "Example": "Post from the beach!"
                   }
                 },
-                "required": ["photosOrVideos"]  // Cambio aquí
+                "required": ["photosOrVideos"]
               }
             }
           }
