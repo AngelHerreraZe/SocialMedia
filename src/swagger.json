@@ -644,11 +644,11 @@
                     "Example": "Post from the beach!"
                   }
                 },
-                "required": ["files"]
+                "required": ["photosOrVideos"]  // Cambio aquí
               }
             }
           }
-        },
+        },        
         "security": [
           {
             "bearerAuth": []
