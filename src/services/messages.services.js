@@ -52,9 +52,7 @@ class messagesServices {
         include: [
           {
             model: db.Users,
-            attributes: {
-              exclude: ['password', 'bio', 'is_private', 'genre', 'updatedAt', 'createdAt']
-            }
+            attributes: ["id", "name", "lastname", "profile_img_url"]
           },
         ],
       });

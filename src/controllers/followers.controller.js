@@ -1,5 +1,7 @@
+const { ref, getDownloadURL } = require('firebase/storage');
 const followersServices = require('../services/followers.services');
 const catchAsync = require('../utils/catchAsync');
+const { storage } = require('../utils/firebase');
 
 exports.followUser = catchAsync(async (req, res, next) => {
   try {
@@ -24,6 +26,12 @@ exports.getFolloweds = catchAsync(async (req, res, next) => {
   try {
     const follower_id = req.user.id;
     const followeds = await followersServices.getFolloweds(follower_id);
+    const imgUsers = await Promise.all(followeds.map(async (user) =>{
+      const imgRef = ref(storage, user.dataValues.User.dataValues.profile_img_url);
+      user.dataValues.User.dataValues.profile_img_url = await getDownloadURL(imgRef)
+      return user.dataValues.User
+    }))
+    followeds.User = imgUsers;
     const followedsLength = followeds.length;
     return res.json({
       followedsLength,
@@ -38,6 +46,12 @@ exports.getFollowers = catchAsync(async (req, res, next) => {
   try {
     const user_id = req.user.id;
     const followers = await followersServices.getFollowers(user_id);
+    const imgUsers = await Promise.all(followers.map(async (user) =>{
+      const imgRef = ref(storage, user.dataValues.User.dataValues.profile_img_url);
+      user.dataValues.User.dataValues.profile_img_url = await getDownloadURL(imgRef)
+      return user.dataValues.User
+    }))
+    followers.User = imgUsers;
     return res.json(followers);
   } catch (error) {
     throw error;

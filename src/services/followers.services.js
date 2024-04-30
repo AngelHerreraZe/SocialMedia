@@ -20,6 +20,12 @@ class followersServices {
         attributes: {
           exclude: ['id', 'follower_id', 'bf', 'createdAt', 'updatedAt'],
         },
+        include: [
+          {
+            model: db.Users,
+            attributes: ["id", "name", "lastname", "profile_img_url"]
+          }
+        ]
       });
       return followeds;
     } catch (error) {
@@ -34,6 +40,12 @@ class followersServices {
         attributes: {
           exclude: ['id', 'createdAt', 'updatedAt'],
         },
+        include: [
+          {
+            model: db.Users,
+            attributes: ["id", "name", "lastname", "profile_img_url"]
+          }
+        ]
       });
       return followers;
     } catch (error) {

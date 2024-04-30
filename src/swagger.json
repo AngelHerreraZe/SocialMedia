@@ -130,6 +130,27 @@
           }
         },
         "required": ["user_id", "post_id", "content"]
+      },
+      "Messages": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Message content",
+            "example": "Hola"
+          },
+          "sender_id": {
+            "type": "integer",
+            "description": "Sender user id",
+            "example": 1
+          },
+          "receiver_id": {
+            "type": "integer",
+            "description": "Receiver user id",
+            "example": 2
+          }
+        },
+        "required": ["receiver_id", "sender_id", "message"]
       }
     }
   },
@@ -400,7 +421,7 @@
                     },
                     "profile_img_url": {
                       "type": "string",
-                      "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg?alt=media&token=b99c5dd7-b98f-432e-bd6b-8eb8fb8e3591"
+                      "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg"
                     },
                     "is_private": {
                       "type": "boolean",
@@ -854,7 +875,7 @@
                               "profile_img_url": {
                                 "type": "string",
                                 "format": "uri",
-                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg?alt=media&token=9e753fa7-8e23-4c32-b78a-7c3358919d0a"
+                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg"
                               }
                             }
                           }
@@ -877,7 +898,7 @@
                           "media_url": {
                             "type": "string",
                             "format": "uri",
-                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/posts-files%2Fpost_id-1-1.webp?alt=media&token=8a333670-173f-45a2-a4e2-44421e7d6b68"
+                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/posts-files%2Fpost_id-1-1.webp"
                           },
                           "createdAt": {
                             "type": "string",
@@ -976,7 +997,7 @@
                                     "profile_img_url": {
                                       "type": "string",
                                       "format": "uri",
-                                      "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg?alt=media&token=b99c5dd7-b98f-432e-bd6b-8eb8fb8e3591"
+                                      "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg"
                                     }
                                   }
                                 }
@@ -1001,7 +1022,7 @@
                               "profile_img_url": {
                                 "type": "string",
                                 "format": "uri",
-                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg?alt=media&token=9e753fa7-8e23-4c32-b78a-7c3358919d0a"
+                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg"
                               }
                             }
                           }
@@ -1142,7 +1163,28 @@
                         "properties": {
                           "user_id": {
                             "type": "integer",
-                            "example": 2
+                            "example": 1
+                          },
+                          "User": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "example": 2
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Miguel"
+                              },
+                              "lastname": {
+                                "type": "string",
+                                "example": "Perez"
+                              },
+                              "profile_img_url": {
+                                "type": "string",
+                                "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg"
+                              }
+                            }
                           }
                         }
                       }
@@ -1188,15 +1230,40 @@
                     "properties": {
                       "follower_id": {
                         "type": "integer",
-                        "example": 1
+                        "description": "user id of the follower"
                       },
                       "user_id": {
                         "type": "integer",
-                        "example": 3
+                        "description": "user id of the logged user"
                       },
                       "bf": {
                         "type": "boolean",
-                        "example": false
+                        "description": "Bf status"
+                      },
+                      "User": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "user id",
+                            "example": 1
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "user name",
+                            "example": "Liliana"
+                          },
+                          "lastname": {
+                            "type": "string",
+                            "description": "user last name",
+                            "example": "Quiroz"
+                          },
+                          "profile_img_url": {
+                            "type": "string",
+                            "description": "Url profile picture",
+                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FLilianaQuiroz-photo.jpg"
+                          }
+                        }
                       }
                     }
                   }
@@ -1456,7 +1523,7 @@
                                 },
                                 "profile_img_url": {
                                   "type": "string",
-                                  "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg?alt=media&token=b99c5dd7-b98f-432e-bd6b-8eb8fb8e3591"
+                                  "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FAngelHerrerZer-photo.jpg"
                                 }
                               }
                             }
@@ -1480,7 +1547,7 @@
                           },
                           "profile_img_url": {
                             "type": "string",
-                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg?alt=media&token=9e753fa7-8e23-4c32-b78a-7c3358919d0a"
+                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg"
                           }
                         }
                       }
@@ -1491,6 +1558,362 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/comment/{id}":{
+      "put": {
+        "tags": ["Comments"],
+        "description": "Create a comment in a specific post",
+        "summary": "Create a comment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del post",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Fields to create a new user in the clonstagram",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "New comment content",
+                    "example": "New comment content"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Not content"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Comments"],
+        "description": "This endpoint delete comment",
+        "summary": "Delete content",
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the comment to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/comment/{comment_id}/reply":{
+      "post": {
+        "tags": ["Comments"],
+        "description": "This endpoint allows to create a reply to a comment",
+        "summary": "Create a reply",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "description": "Create reply",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reply_content":{
+                    "type": "string",
+                    "description": "Content of the reply",
+                    "example": "Excelente noticia"
+                  }
+                },
+                "required": ["reply_content"]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "description": "ID of the post to like",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/message/{receiver_id}":{
+      "post": {
+        "tags": ["Messages"],
+        "description": "This endpoint allows to send a message",
+        "summary": "Create message",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "description": "Contents of the message",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "Content of the message",
+                    "example": "Hi good morning"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "receiver_id",
+            "in": "path",
+            "description": "ID of the user to receive the message",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "get": {
+        "tags": ["Messages"],
+        "description": "This endpoint allows to get all the conversation between 2 users",
+        "summary": "Get conversation",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "sender_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "receiver_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Hi good morning"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "User": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 2
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "miguel"
+                        },
+                        "lastname": {
+                          "type": "string",
+                          "example": "Perez"
+                        },
+                        "profile_img_url": {
+                          "type": "string",
+                          "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/profiles-imgs%2FMiguelPerez-photo.jpg"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/message/{id}": {
+      "put": {
+        "tags": ["Messages"],
+        "description": "Modify message",
+        "summary": "Modify message",
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "description": "Modify your message",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "New message content",
+                    "example": "Hola, buen día"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the message to edit",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "tags": ["Messages"],
+        "description": "This endpoint allows to delete a message",
+        "summary": "Delete message",
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the message to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "clonstagram-token",
+            "in": "header",
+            "description": "JWT Token for authentication",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     }
   }

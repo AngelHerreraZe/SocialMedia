@@ -30,16 +30,8 @@ module.exports = {
         onUpdate: 'CASCADE'
       },
       message: {
-        type: Sequelize.TEXT
-      },
-      img_url: {
-        type: Sequelize.STRING
-      },
-      vid_url: {
-        type: Sequelize.STRING
-      },
-      voice_msg_url: {
-        type: Sequelize.STRING
+        type: Sequelize.TEXT,
+        allowNull: false
       },
       createdAt: {
         allowNull: false,

@@ -26,16 +26,8 @@ module.exports = (sequelize, DataTypes) => {
     },
     message: {
       type: DataTypes.TEXT,
-    },
-    img_url: {
-      type: DataTypes.TEXT,
-    },
-    vid_url: {
-      type: DataTypes.TEXT,
-    },
-    voice_msg_url: {
-      type: DataTypes.TEXT,
-    },
+      allowNull: false
+    }
   }, {
     sequelize,
     modelName: 'Messages',
