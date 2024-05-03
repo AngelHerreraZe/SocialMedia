@@ -69,30 +69,39 @@ exports.getHomePosts = catchAsync(async (req, res, next) => {
     const follower_id = req.user.id;
     const followeds = await followersServices.getFolloweds(follower_id);
     const postsPromises = followeds.map(async (followed) => {
-      return postServices.getPosts(followed.user_id);
+      const posts = await postServices.getPosts(followed.user_id);
+
+      // Mapear cada post y actualizar las URLs de las imágenes
+      return Promise.all(
+        posts.map(async (post) => {
+          // Mapear cada imagen del post
+          post.Media_posts = await Promise.all(
+            post.Media_posts.map(async (media) => {
+              // Crear una referencia a la imagen en Firebase Storage
+              const imgRef = ref(storage, media.media_url);
+
+              // Obtener la URL de descarga de la imagen
+              media.media_url = await getDownloadURL(imgRef);
+              return media;
+            })
+          );
+
+          // Crear una referencia a la imagen de perfil en Firebase Storage
+          const profileImgRef = ref(storage, post.User.profile_img_url);
+          // Obtener la URL de descarga de la imagen de perfil
+          post.User.profile_img_url = await getDownloadURL(profileImgRef);
+
+          return post;
+        })
+      );
     });
+
+    // Resuelve todas las promesas
     const Posts = await Promise.all(postsPromises);
-    const postsIds = Posts.flat().map((post) => post.id);
-    const imgUrlsPromises = postsIds.map(async (postId) => {
-      console.log(postId);
-      const imgUrls = await postServices.getImgUrls(postId);
-      return imgUrls;
-    });
-    const mediaPosts = await Promise.all(imgUrlsPromises);
-    const mediaPostPromises = mediaPosts.map(async (mediaImg) => {
-      const imgUrls = mediaImg.map(async (url) => {
-        const imgRef = ref(storage, url.media_url);
-        const downloadUrl = await getDownloadURL(imgRef);
-        url.media_url = downloadUrl;
-        return url;
-      });
-      return Promise.all(imgUrls);
-    });
-    const media = await Promise.all(mediaPostPromises);
-    res.json({
-      Posts,
-      media,
-    });
+
+    // Posts ahora es un array de arrays, vamos a aplanarlo
+    const flattenedPosts = Posts.flat();
+    res.json(flattenedPosts);
   } catch (error) {
     throw error;
   }

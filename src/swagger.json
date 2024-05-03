@@ -676,46 +676,86 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "Posts": {
-                      "type": "array",
-                      "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "user_id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "description": {
+                        "type": "string",
+                        "example": "Primer post"
+                      },
+                      "ubication": {
+                        "type": "string",
+                        "example": "Zapopan, Jal"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Likes": {
                         "type": "array",
                         "items": {
                           "type": "object",
                           "properties": {
-                            "id": {"type": "integer"},
-                            "user_id": {"type": "integer"},
-                            "description": {"type": "string"},
-                            "ubication": {"type": "string"},
-                            "createdAt": {"type": "string", "format": "date-time"},
-                            "updatedAt": {"type": "string", "format": "date-time"},
-                            "Likes": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "id": {"type": "integer"},
-                                  "user_id": {"type": "integer"}
-                                }
-                              }
+                            "id": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "user_id": {
+                              "type": "integer",
+                              "example": 2
                             }
                           }
                         }
-                      }
-                    },
-                    "media": {
-                      "type": "array",
-                      "items": {
+                      },
+                      "Media_posts": {
                         "type": "array",
                         "items": {
                           "type": "object",
                           "properties": {
-                            "post_id": {"type": "integer"},
-                            "media_url": {"type": "string"},
-                            "createdAt": {"type": "string", "format": "date-time"},
-                            "updatedAt": {"type": "string", "format": "date-time"}
+                            "media_url": {
+                              "type": "string",
+                              "format": "uri",
+                              "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/posts-files%2Fpost_id-2-3.jpg"
+                            }
+                          }
+                        }
+                      },
+                      "User": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Liliana"
+                          },
+                          "lastname": {
+                            "type": "string",
+                            "example": "Quiroz"
+                          },
+                          "username": {
+                            "type": "string",
+                            "example": "LilianaQuiroz"
+                          },
+                          "profile_img_url": {
+                            "type": "string",
+                            "format": "uri",
+                            "example": "https://firebasestorage.googleapis.com/v0/b/socialmedia-25931.appspot.com/o/posts-files%2Fpost_id-2-3.jpg"
                           }
                         }
                       }

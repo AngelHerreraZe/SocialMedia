@@ -1,5 +1,7 @@
 const { Op } = require('sequelize');
 const db = require('./../database/models/index');
+const { ref, getDownloadURL } = require('firebase/storage');
+const { storage } = require('../utils/firebase');
 
 class postServices {
   static async createPost(user_id, postInformation) {
@@ -84,9 +86,17 @@ class postServices {
           {
             model: db.Likes,
             attributes: {
-              exclude: ["post_id", 'createdAt', 'updatedAt']
-            }
+              exclude: ['post_id', 'createdAt', 'updatedAt'],
+            },
           },
+          {
+            model: db.Media_posts,
+            attributes: ['media_url'],
+          },
+          {
+            model: db.Users,
+            attributes: ["id", "name", "lastname", "username", "profile_img_url"]
+          }
         ],
       });
       return result;
@@ -143,8 +153,9 @@ class postServices {
                   },
                 },
               },
-              { model: db.Users,
-                attributes: ['id', 'name', 'lastname', 'profile_img_url'], 
+              {
+                model: db.Users,
+                attributes: ['id', 'name', 'lastname', 'profile_img_url'],
               },
             ],
           },
