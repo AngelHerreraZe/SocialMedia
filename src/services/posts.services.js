@@ -170,8 +170,8 @@ class postServices {
   static async likePost(post_id, user_id) {
     try {
       await db.Likes.create({
-        post_id,
         user_id,
+        post_id,
       });
     } catch (error) {
       throw error;
