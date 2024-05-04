@@ -167,7 +167,7 @@ class postServices {
     }
   }
 
-  static async likePost(post_id, user_id) {
+  static async likePost(user_id, post_id ) {
     try {
       await db.Likes.create({
         user_id,
