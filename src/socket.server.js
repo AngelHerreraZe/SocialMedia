@@ -1,22 +1,23 @@
+const express = require('express');
 const http = require('http');
+const socketIo = require('socket.io');
 
-const server = http.createServer();
-
-const io = require('socket.io')(server, {
-    cors: { origin: '*' }
-});
+const app = express();
+const server = http.createServer(app);
+const io = socketIo(server);
 
 io.on('connection', (socket) => {
-    console.log('Se ha conectado un cliente');
+  console.log('Nuevo cliente conectado');
 
-    socket.broadcast.emit('chat_message', {
-        usuario: 'INFO',
-        mensaje: 'Se ha conectado un nuevo usuario'
-    });
+  socket.on('likePost', (postId) => {
+    // Aquí puedes manejar la lógica para actualizar la tabla de likes y emitir un evento para notificar a otros clientes
+    console.log(`Se dio like a la publicación ${postId}`);
+    io.emit('likeCountUpdated', postId);
+    // También podrías enviar la información del like actualizado solo al cliente que dio like
+    // socket.emit('likeStatusUpdated', updatedLikeStatus);
+  });
 
-    socket.on('chat_message', (data) => {
-        io.emit('chat_message', data);
-    });
+  socket.on('disconnect', () => {
+    console.log('Cliente desconectado');
+  });
 });
-
-server.listen(3500);
